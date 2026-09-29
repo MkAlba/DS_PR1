@@ -13,16 +13,20 @@ import static org.junit.Assert.assertTrue;
 public class PR1QueueTest {
     PR1Queue pr1q;
 
-    private void fillQueue() {
-        for (char c = '0'; c < '9'; c++) {
-            pr1q.add(Character.valueOf(c));
+    //Importem la classe nova creada
+    PR1Function function;
 
+    private void fillQueue() {
+        for (int x = 0; x < 15; x++) {
+            pr1q.add(function.v(x));
         }
     }
     @Before
     public void setUp() {
         this.pr1q = new PR1Queue();
 
+        //Executem un cop quan la classe s'inicialitza
+        this.function = new PR1Function();
         assertNotNull(this.pr1q.getQueue());
         fillQueue();
     }
@@ -30,55 +34,82 @@ public class PR1QueueTest {
     @After
     public void release() {
         this.pr1q = null;
+
+        //fem que s'executi sempre després de cada mètode de prova
+        this.function = null;
     }
 
 
     @org.junit.Test
     public void queueTest() {
-        assertEquals(this.pr1q.CAPACITY-1, this.pr1q.getQueue().size());
-        Assert.assertEquals(Character.valueOf('0'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('1'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('2'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('3'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('4'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('5'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('6'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('7'), pr1q.poll());
-        Assert.assertEquals(Character.valueOf('8'), pr1q.poll());
+        assertEquals(this.pr1q.CAPACITY, this.pr1q.getQueue().size());
+        Assert.assertEquals(Integer.valueOf(2), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(6), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(12), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(20), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(30), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(42), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(56), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(72), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(90), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(110), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(132), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(156), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(182), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(210), pr1q.poll());
+        Assert.assertEquals(Integer.valueOf(240), pr1q.poll());
         assertEquals(0, this.pr1q.getQueue().size());
     }
-
     @Test
     public void queueTest2() {
 
-        Queue<Character> queue = pr1q.getQueue();
-        Iterator<Character> it = queue.values();
-        assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('0'), it.next());
+        Queue<Integer> queue = pr1q.getQueue();
+        Iterator<Integer> it = queue.values();
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('1'), it.next());
+        assertEquals(Integer.valueOf(2), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('2'), it.next());
+        assertEquals(Integer.valueOf(6), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('3'), it.next());
+        assertEquals(Integer.valueOf(12), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('4'), it.next());
+        assertEquals(Integer.valueOf(20), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('5'), it.next());
+        assertEquals(Integer.valueOf(30), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('6'), it.next());
+        assertEquals(Integer.valueOf(42), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('7'), it.next());
+        assertEquals(Integer.valueOf(56), it.next());
 
         assertTrue(it.hasNext());
-        assertEquals(Character.valueOf('8'), it.next());
+        assertEquals(Integer.valueOf(72), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(90), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(110), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(132), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(156), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(182), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(210), it.next());
+
+        assertTrue(it.hasNext());
+        assertEquals(Integer.valueOf(240), it.next());
 
     }
 

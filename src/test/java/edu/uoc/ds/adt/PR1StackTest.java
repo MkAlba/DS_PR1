@@ -14,10 +14,12 @@ import static org.junit.Assert.*;
 public class PR1StackTest {
 
     PR1Stack pr1q;
+    //Importem la classe nova creada
+    PR1Function function;
 
     private void fillStack() {
-        for (char c = '0'; c < '9'; c++) {
-            pr1q.push(c);
+        for (Integer x = 0; x < 15; x++) {
+            pr1q.push(function.v(x));
         }
     }
 
@@ -25,6 +27,8 @@ public class PR1StackTest {
     public void setUp() {
         this.pr1q = new PR1Stack();
 
+        //Executem un cop quan la classe s'inicialitza
+        this.function = new PR1Function();
         assertNotNull(this.pr1q.getStack());
         this.fillStack();
 
@@ -33,23 +37,32 @@ public class PR1StackTest {
     @After
     public void release() {
         this.pr1q = null;
+
+        //fem que s'executi sempre després de cada mètode de prova
+        this.function = null;
     }
 
 
     @org.junit.Test
     public void stackTest() {
 
-        assertEquals(this.pr1q.CAPACITY-1, this.pr1q.getStack().size());
+        assertEquals(this.pr1q.CAPACITY, this.pr1q.getStack().size());
 
-        Assert.assertEquals(Character.valueOf('8'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('7'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('6'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('5'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('4'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('3'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('2'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('1'), pr1q.pop());
-        Assert.assertEquals(Character.valueOf('0'), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(240), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(210), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(182), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(156), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(132), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(110), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(90), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(72), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(56), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(42), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(30), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(20), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(12), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(6), pr1q.pop());
+        Assert.assertEquals(Integer.valueOf(2), pr1q.pop());
         assertEquals(0, this.pr1q.getStack().size());
     }
 
